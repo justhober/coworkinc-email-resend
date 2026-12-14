@@ -54,7 +54,7 @@ async function changeDomain(host: MailHost, { request, domain, userEmail }: Conn
 		if (body.action === "test") {
 			const sent = await host.sendSystemEmail({
 				to: userEmail!,
-				subject: "Mailflare test email",
+				subject: "Hober Box test email",
 				text: `This message confirms ${domain!.hostname} can send mail through Resend.`,
 				hostname: domain!.hostname,
 			});

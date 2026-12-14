@@ -82,7 +82,7 @@ export async function getResendReceivingView(host: MailHost, domain: ConnectorDo
 		steps.push({ key: "verified", label: "Domain verified", ok: resend?.status === "verified", detail: resend ? resend.status.replace(/_/g, " ") : undefined });
 		const hooks = await listResendWebhooks(client);
 		const hookOk = hooks.some((webhook) => webhook.endpoint === resendWebhookUrl(origin)) && !!(await getResendWebhookSecret(host));
-		steps.push({ key: "webhook", label: "Webhook delivering mail to Mailflare", ok: hookOk });
+		steps.push({ key: "webhook", label: "Webhook delivering mail to Hober Box", ok: hookOk });
 		return { ...base, steps, ready: steps.every((step) => step.ok), mx: mx?.value ?? null, restrictedKey: false };
 	} catch (error) {
 		if (error instanceof ResendRestrictedKeyError) return { ...base, steps, ready: false, mx: null, restrictedKey: true };
